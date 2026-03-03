@@ -1,0 +1,21 @@
+# =============================================================================
+# Local CLI Agent - Configuration
+# =============================================================================
+# Environment variables always take priority over values in this file.
+# API keys should be set as environment variables.
+# =============================================================================
+
+llm:
+  provider: openai                    # "openai" or "anthropic"
+  openai:
+    model: gpt-4o-mini
+  anthropic:
+    model: claude-sonnet-4-20250514
+
+agent:
+  workspace-dir: /Users/sahasavy/Sourav/Projects
+  notes-dir: /Users/sahasavy/Sourav/Projects/notes
+  max-tool-iterations: 10
+
+tools:
+# database-path: /Users/sahasavy/Sourav/Projects/data.db

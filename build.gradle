@@ -1,0 +1,43 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'dev.localcliagent'
+version = '0.2.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+application {
+    mainClass = 'dev.localcliagent.cli.Main'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.openai:openai-java:4.23.0'
+    implementation 'com.anthropic:anthropic-java:2.15.0'
+
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.0'
+    implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.17.0'
+
+    implementation 'info.picocli:picocli:4.7.6'
+    implementation 'org.xerial:sqlite-jdbc:3.45.3.0'
+    implementation 'net.objecthunter:exp4j:0.4.8'
+}
+
+jar {
+    manifest {
+        attributes 'Main-Class': 'dev.localcliagent.cli.Main'
+    }
+}
+
+tasks.named('run') {
+    standardInput = System.in
+}
